@@ -6,7 +6,7 @@
 *The same image, "dreamed" through matched-depth layers of each network. YOLO's backbone amplifies the structure already in the scene. RT-DETR's backbone invents new objects (animals, clocks, people), like the ImageNet classifier GoogLeNet.*
 
 > **Where this is going:** this benchmark is Phase 0 of a **multi-view auto-checkout kiosk** that detects, recognizes, identifies (exact SKU) and counts retail items on a tray seen by several cameras.
-> See the [SOTA survey](docs/SOTA_SURVEY.md) and the [system design (draft)](docs/DESIGN.md).
+> See the [SOTA survey](docs/SOTA_SURVEY.md), the [system design](docs/DESIGN.md) and the [rig guide](docs/RIG.md). Phase 1 (rig + components) is in [`kiosk/`](kiosk/).
 
 ## Results at a glance
 
@@ -28,7 +28,29 @@ COCO val2017, random 500-image subset, imgsz 640, batch 1, Apple M4 (MPS). Full 
 <img src="results/figures/ap_by_size.png" width="49%" alt="AP by object size">
 </p>
 
-## Quick start
+## Auto-checkout kiosk (Phase 1)
+
+The [`kiosk/`](kiosk/) package is the multi-view checkout system described in [docs/DESIGN.md](docs/DESIGN.md). Every model and library in its default path is Apache-2.0 or MIT.
+
+| module | what it does |
+|---|---|
+| `kiosk/rig/cameras.py` | threaded multi-camera capture (USB index, video file or RTSP), latest-frame grabbing, preview grid |
+| `kiosk/rig/calibrate.py` | ChArUco board, intrinsics, tray extrinsics, coverage report → `rig/rig.yaml` |
+| `kiosk/gate/stability.py` | "tray is still" trigger; empty-tray model for segmentation and lighting drift |
+| `kiosk/data/enroll.py` | enrollment mode: auto-captures every pose from every camera, segments the product, reads its barcode |
+| `kiosk/detect/` | RF-DETR, D-FINE and RT-DETRv2 behind one interface, batched over views |
+| `kiosk/embed/backbones.py` | DINOv2 / SigLIP2 embeddings; **CoreML export for the Apple Neural Engine** |
+| `kiosk/barcode/zxing.py` | EAN/UPC/DataBar/QR reading (zxing-cpp) |
+| `kiosk/bench/components.py` | the Phase 1 latency gate on your machine |
+
+```bash
+python -m kiosk.bench.components            # latency gate -> results/phase1/components.md
+python -m kiosk.rig.cameras --probe         # then follow docs/RIG.md to calibrate and enroll
+```
+
+Latest gate result: [results/phase1/components.md](results/phase1/components.md).
+
+## Quick start (Phase 0 benchmark)
 
 ```bash
 git clone https://github.com/aray4702/rtdetr-vs-yolo-deepdream.git
@@ -84,14 +106,17 @@ A forward hook raises an exception at the tapped layer, so each gradient step on
 ## Project layout
 
 ```text
-src/
+kiosk/             multi-view auto-checkout system (Phase 1+), see table above
+docs/              SOTA survey, design, rig guide
+rig/               rig.example.yaml (your rig.yaml and captures are git-ignored)
+src/               Phase 0 benchmark:
   common.py        model registry, paths, device helpers
   coco_subset.py   reproducible COCO val2017 subset download
   benchmark.py     COCO eval, latency, per-class / per-image stats
   report.py        figures, disagreement panels, summary.md
   deepdream.py     DeepDream engine + backbone layer map
 tests/             fast tests (no weights / data needed)
-results/           outputs from the reference run (raw detections are git-ignored)
+results/           Phase 0 outputs; results/phase1/ = component gate (raw detections git-ignored)
 REPORT.md          findings and interpretation
 ```
 

@@ -1,9 +1,19 @@
+# core
 torch>=2.5
 torchvision
-ultralytics>=8.4
-pycocotools
-matplotlib
+numpy
+opencv-python>=4.10
+pyyaml
 pandas
 tabulate
+matplotlib
 tqdm
 requests
+# kiosk (Apache-2.0 / MIT models and libs)
+transformers>=4.50
+rfdetr>=1.13
+zxing-cpp>=3.0
+coremltools>=8.0; sys_platform == "darwin"
+# Phase 0 benchmark only (AGPL-3.0, see README)
+ultralytics>=8.4
+pycocotools

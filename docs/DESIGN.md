@@ -147,6 +147,19 @@ This is the multi-view core. Without it, the same item seen by four cameras woul
 3. Smaller input sizes.
 4. Pipeline embeddings with the barcode decode.
 
+### Measured on M4 (Phase 1, 2026-12-04)
+
+Full table: [results/phase1/components.md](../results/phase1/components.md).
+
+| | measured p95 | note |
+|---|---:|---|
+| detection, 4 views at 1080p | RF-DETR-N 133 · D-FINE-N 168 · D-FINE-S 195 · RF-DETR-S 199 · RT-DETRv2-R18 246 · RF-DETR-Seg-S 259 · D-FINE-M 320 ms | PyTorch MPS, pre- and post-processing included |
+| embeddings, 60 crops at 224 | DINOv2-S **317 ms on CoreML / Neural Engine**, 510 ms on MPS; DINOv2-B 744 ms (CoreML); SigLIP2-B 1256 ms (MPS) | DINOv2 on MPS runs at ~5× below the GPU's peak; CoreML fp16 matches PyTorch (cosine ≥ 0.9996) |
+| barcode, 60 crops / one 1080p frame | 101 / 15 ms | one CPU thread, overlaps the GPU and Neural Engine work |
+| **end to end, worst case (15 items × 4 views)** | **770–957 ms** for every detector paired with DINOv2-S on CoreML | **gate passed**; the per-stage 150 ms embedding allocation is not met, but the 1 s total is |
+
+The final detector is chosen on **accuracy on our own enrolled data** in Phase 2. The candidates are RF-DETR-N, D-FINE-S, and RF-DETR-Seg-S if masks are needed. The embedder is DINOv2-S (CoreML). DINOv2-B and SigLIP2-B exceed the budget in the worst case, so they come back only if look-alike accuracy needs them, combined with fewer crops (for example by caching embeddings of items that haven't moved).
+
 ## 5 · Evaluation plan
 
 | level | data | metrics |
@@ -165,7 +178,7 @@ The `benchmark.py` and `report.py` patterns from Phase 0 extend to every level.
 | phase | deliverable | gate |
 |---|---|---|
 | **0 ✅** | detector benchmark (RT-DETR vs YOLO), report tooling | done |
-| **1 · Rig + components** (~1–2 weeks) | rig build; calibration tool; enrollment mode; capture 100–200 SKUs. Detector and embedding candidates benchmarked on M4 (MPS/CoreML): latency + accuracy on our crops | a detector + embedding pair fits the budget; zero-shot DINOv2 baseline measured |
+| **1 · Rig + components** (~1–2 weeks) · *software done, latency gate passed; rig hardware and enrollment pending* | rig build; calibration tool; enrollment mode; capture 100–200 SKUs. Detector and embedding candidates benchmarked on M4 (MPS/CoreML): latency + accuracy on our crops | a detector + embedding pair fits the budget; zero-shot DINOv2 baseline measured |
 | **2 · Single → multi-view** (~2 weeks) | copy-paste training; fine-tuned embeddings; cross-view association; fusion + decision; 300 real labelled baskets | **cAcc and error-vs-intervention curve reported**; multi-view gain over top-only quantified |
 | **3 · Kiosk app** (~1–2 weeks) | stability gate, live overlay, bill UI, enrollment and labelling UIs, audit log | ≤ 1 s p95 end to end; first operator test session |
 | **4 · Hardening** | visual hull for stacks; OCR for look-alikes; active learning from interventions; Jetson/TensorRT port; scale to 1k+ SKUs with FAISS | as needed |

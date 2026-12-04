@@ -1,6 +1,6 @@
 .venv/
-data/
-weights/
+/data/
+/weights/
 __pycache__/
 *.part
 results/detections/
@@ -8,3 +8,6 @@ results/detections/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
+# rig captures and local calibration (keep the example)
+/rig/*
+!/rig/rig.example.yaml

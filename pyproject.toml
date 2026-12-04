@@ -1,23 +1,29 @@
 [project]
 name = "rtdetr-vs-yolo-deepdream"
 version = "0.1.0"
-description = "Benchmark RT-DETR vs YOLO on COCO, then DeepDream through their backbones to see what each learned."
+description = "Multi-view auto-checkout kiosk: detect, recognize, identify and count retail items seen by several cameras."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
 dependencies = [
     "torch>=2.5",
     "torchvision",
-    "ultralytics>=8.4",
-    "pycocotools",
-    "matplotlib",
+    "numpy",
+    "opencv-python>=4.10",
+    "pyyaml",
     "pandas",
     "tabulate",
+    "matplotlib",
     "tqdm",
     "requests",
+    "transformers>=4.50",
+    "rfdetr>=1.13",
+    "zxing-cpp>=3.0",
+    "coremltools>=8.0; sys_platform == 'darwin'",
 ]
 
 [project.optional-dependencies]
+benchmark = ["ultralytics>=8.4", "pycocotools"]  # Phase 0 only; Ultralytics is AGPL-3.0
 dev = ["pytest", "ruff"]
 
 [tool.ruff]
@@ -29,7 +35,7 @@ select = ["E", "F", "W", "I"]
 ignore = ["E731"]  # small lambdas are fine
 
 [tool.ruff.lint.isort]
-known-first-party = ["common", "benchmark", "deepdream", "report", "coco_subset"]
+known-first-party = ["kiosk", "common", "benchmark", "deepdream", "report", "coco_subset"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
