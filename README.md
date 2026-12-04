@@ -113,6 +113,8 @@ Please run `ruff check src tests && pytest` before opening a PR.
 
 ## License
 
-[AGPL-3.0](LICENSE). This project depends on Ultralytics, which is licensed under AGPL-3.0.
+The code in this repository is licensed under [Apache-2.0](LICENSE).
+
+The benchmark and DeepDream scripts import [Ultralytics](https://github.com/ultralytics/ultralytics), which is a separate dependency licensed under **AGPL-3.0**. Ultralytics is not included in this repo. If you distribute or serve this code together with Ultralytics, the AGPL-3.0 terms apply to that combination. Otherwise you need an Ultralytics Enterprise license.
 
 The images in `results/compare/` and `results/deepdream/` come from (or are derived from) COCO val2017 images. Those images are subject to the [COCO terms of use](https://cocodataset.org/#termsofuse) and the original Flickr licenses. COCO annotations are licensed CC BY 4.0. The dataset itself is not redistributed here; `coco_subset.py` downloads it from the official source.

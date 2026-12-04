@@ -3,7 +3,7 @@ name = "rtdetr-vs-yolo-deepdream"
 version = "0.1.0"
 description = "Benchmark RT-DETR vs YOLO on COCO, then DeepDream through their backbones to see what each learned."
 readme = "README.md"
-license = "AGPL-3.0-only"
+license = "Apache-2.0"
 requires-python = ">=3.10"
 dependencies = [
     "torch>=2.5",
