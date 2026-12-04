@@ -1,0 +1,10 @@
+.venv/
+data/
+weights/
+__pycache__/
+*.part
+results/detections/
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+*.egg-info/

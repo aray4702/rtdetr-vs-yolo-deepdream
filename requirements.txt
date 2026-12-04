@@ -1,0 +1,9 @@
+torch>=2.5
+torchvision
+ultralytics>=8.4
+pycocotools
+matplotlib
+pandas
+tabulate
+tqdm
+requests

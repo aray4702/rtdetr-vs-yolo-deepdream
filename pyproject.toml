@@ -1,0 +1,35 @@
+[project]
+name = "rtdetr-vs-yolo-deepdream"
+version = "0.1.0"
+description = "Benchmark RT-DETR vs YOLO on COCO, then DeepDream through their backbones to see what each learned."
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5",
+    "torchvision",
+    "ultralytics>=8.4",
+    "pycocotools",
+    "matplotlib",
+    "pandas",
+    "tabulate",
+    "tqdm",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E731"]  # small lambdas are fine
+
+[tool.ruff.lint.isort]
+known-first-party = ["common", "benchmark", "deepdream", "report", "coco_subset"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
