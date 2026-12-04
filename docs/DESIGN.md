@@ -1,6 +1,6 @@
 # Design: multi-view auto-checkout kiosk
 
-*Status: **draft for approval** · 2026-12-04 · Evidence behind each choice: [SOTA_SURVEY.md](SOTA_SURVEY.md)*
+*Status: **approved 2026-12-04** (Phase 1 in progress) · Evidence behind each choice: [SOTA_SURVEY.md](SOTA_SURVEY.md)*
 
 ## 1 · Goal
 
@@ -196,10 +196,12 @@ docs/
 - **Privacy:** crop camera views to the tray region, avoid capturing customers' faces, keep no images by default, and post signage where required.
 - **Public repo hygiene:** the public repository describes a **generic retail auto-checkout kiosk** and names no retailer or partner.
 
-## 8 · Open questions for you
+## 8 · Decisions
 
-1. **Item types:** packaged goods only, or also **produce and bulk items** (unpackaged fruit and vegetables, weighed)? Produce needs a scale and changes the identification approach.
-2. **Barcodes:** may the kiosk rely on barcodes when it sees them, or must it be purely visual?
-3. **Hardware budget:** may we add a **depth camera** (for example an Intel RealSense or Orbbec unit) or a **tray scale**? Weight is a powerful cross-check on item count.
-4. **Catalog for the prototype:** which 100–200 products? Do you have physical access to them, or should I plan a first pass on RPC (benchmark only)?
-5. **Repository:** the current name (`rtdetr-vs-yolo-deepdream`) no longer fits. Rename it, for example to `multiview-autocheckout`? GitHub redirects the old URL.
+| question | decision (2026-12-04) |
+|---|---|
+| Item types | **Packaged goods only.** Produce and bulk items are out of scope, so no scale is needed for weighing. |
+| Barcodes | **Allowed.** A barcode decoded in any view is near-definitive evidence (§3.5). |
+| Extra sensors | **None for now:** USB RGB cameras only. Depth camera and tray scale are possible Phase 4 additions. |
+| Prototype catalog | 100–200 packaged SKUs, captured with enrollment mode in Phase 1 |
+| Repository | keep the current name for now |
