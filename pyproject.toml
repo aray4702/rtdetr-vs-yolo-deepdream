@@ -39,3 +39,4 @@ known-first-party = ["kiosk", "common", "benchmark", "deepdream", "report", "coc
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
