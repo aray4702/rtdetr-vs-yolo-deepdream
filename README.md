@@ -5,6 +5,9 @@
 ![DeepDream through GoogLeNet, YOLO26-L, YOLO11-L and RT-DETR-L backbones](results/deepdream/grid.jpg)
 *The same image, "dreamed" through matched-depth layers of each network. YOLO's backbone amplifies the structure already in the scene. RT-DETR's backbone invents new objects (animals, clocks, people), like the ImageNet classifier GoogLeNet.*
 
+> **Where this is going:** this benchmark is Phase 0 of a **multi-view auto-checkout kiosk** that detects, recognizes, identifies (exact SKU) and counts retail items on a tray seen by several cameras.
+> See the [SOTA survey](docs/SOTA_SURVEY.md) and the [system design (draft)](docs/DESIGN.md).
+
 ## Results at a glance
 
 COCO val2017, random 500-image subset, imgsz 640, batch 1, Apple M4 (MPS). Full write-up: **[REPORT.md](REPORT.md)**.
